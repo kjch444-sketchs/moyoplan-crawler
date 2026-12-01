@@ -765,7 +765,7 @@ def _guide_violation_items(
         fee_type = str(row.get("요금구분") or "").strip().upper()
         price = n(row.get("월 요금"))
         months = n(row.get("할인 기간"))
-        if fee_type == "RS" and (price == 0 or (months is not None and months <= 6)):
+        if fee_type == "RS" and price != 0 and months is not None and months <= 6:
             rs.append(row)
         elif fee_type == "RM" and (price == 0 or (months is not None and months <= 5)):
             rm.append(row)
